@@ -27,3 +27,15 @@ CREATE TABLE daily_assignments (
     UNIQUE (work_date, driver_id),
     UNIQUE (work_date, tractor_id)
 );
+
+CREATE TABLE interventions (
+    id INT PRIMARY KEY,
+    assignment_id INT,
+    parcel_id INT,
+    start_time TIME,
+    end_time TIME,
+    revenue INT,
+    fuel INT,
+    FOREIGN KEY (assignment_id) REFERENCES daily_assignments(id),
+    FOREIGN KEY (parcel_id) REFERENCES parcels(id)
+);
