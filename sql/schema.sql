@@ -39,3 +39,12 @@ CREATE TABLE interventions (
     FOREIGN KEY (assignment_id) REFERENCES daily_assignments(id),
     FOREIGN KEY (parcel_id) REFERENCES parcels(id)
 );
+
+CREATE TABLE tractor_breakdowns (
+    id INT PRIMARY KEY,
+    tractor_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE,
+    reason VARCHAR(255),
+    FOREIGN KEY (tractor_id) REFERENCES tractors(id)
+);
