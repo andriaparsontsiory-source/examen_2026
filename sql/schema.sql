@@ -48,3 +48,20 @@ CREATE TABLE tractor_breakdowns (
     reason VARCHAR(255),
     FOREIGN KEY (tractor_id) REFERENCES tractors(id)
 );
+
+CREATE TABLE salary_rates (
+    id INT PRIMARY KEY,
+    start_date DATE UNIQUE,
+    rate_below_minimum INT,
+    rate_at_or_above_minimum INT
+);
+
+CREATE TABLE salary_history (
+    id INT PRIMARY KEY,
+    assignment_id INT UNIQUE,
+    receipts_total INT,
+    minimum_daily_revenue INT,
+    applied_rate INT,
+    salary_amount INT,
+    FOREIGN KEY (assignment_id) REFERENCES daily_assignments(id)
+);
