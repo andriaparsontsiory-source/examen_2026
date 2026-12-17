@@ -16,3 +16,14 @@ CREATE TABLE parcels (
     name VARCHAR(120) NOT NULL,
     area_hectares FLOAT NOT NULL
 );
+
+CREATE TABLE daily_assignments (
+    id INT PRIMARY KEY,
+    work_date DATE NOT NULL,
+    driver_id INT NOT NULL,
+    tractor_id INT NOT NULL,
+    FOREIGN KEY (driver_id) REFERENCES drivers(id),
+    FOREIGN KEY (tractor_id) REFERENCES tractors(id),
+    UNIQUE (work_date, driver_id),
+    UNIQUE (work_date, tractor_id)
+);
